@@ -117,8 +117,8 @@ void printNumeratedDays(int day, int month_days, int date_day, int date_month, i
     for (i = 1; i <= month_days; i++){ //Y en este bucle se imprime día por día
         k++;
         
-        if (k == 1 || k == 7) printf("\033[31m%2d \033[0m", i); 
-        else if (i == current_day && date_month == current_month && date_year == current_year) printf("\033[7m%2d\033[0m ", i);
+        if (i == current_day && date_month == current_month && date_year == current_year) printf("\033[7m%2d\033[0m ", i);
+        else if (k == 1 || k == 7) printf("\033[31m%2d \033[0m", i); 
         else printf("%2d ", i);
         
         if (k == 7){

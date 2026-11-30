@@ -69,12 +69,16 @@ int main(int argc, char **argv){
     
     int UME = 0; //Unknown month error;
 
-    time_t current_date = time(NULL); //Primero obtenemos la fecha en segundos del Epoch time gracias a time(NULL);
+    time_t currentDate = time(NULL); //Get the Epoch time (seconds that have passed since January 1st, 1970) 
 
-    //El Epoch time es el tiempo que ha pasado desde el 1 de enero de 1970 
+    struct tm *t = localtime(&currentDate); 
 
-    struct tm *t = localtime(&current_date); /* Luego guardamos la fecha de forma más legible en un puntero a
-    struct tm (porque localtime devuelve un puntero) */ 
+    /*Store the date on a pointer to tm (standard struct for time) and copy all the important values to two
+    Date structs (one for the modified date and another one for the current date)
+
+
+    */
+
     Date date = {
         t->tm_mday,
         t->tm_mon + 1,
@@ -90,9 +94,7 @@ int main(int argc, char **argv){
 
    }; 
 
-    /*Después copiamos los datos correspondientes del dia mes y año obtenidos con el puntero *t al struct
-    (Date) today para saber la fecha de ese día y poner el encabezado del mes y esas cosas*/
-
+   
     static const char *mn[12] = {"january", "february", "march", "april", "may", "june", "july",  // mn -> months name
                         "august", "september", "october", "november", "december"};
 
@@ -115,7 +117,7 @@ int main(int argc, char **argv){
 
     if (argc >= 3 && argv[2] != NULL){
         int i = atoi(argv[2]);
-        if (i > 9999 || i < 0) {fprintf(stderr, "hf-cal: illegal year value '%s': Numerical result out of range", argv[2]); return 1;}
+        if (i > 9999 || i < 0) {fprintf(stderr, "hf-cal: illegal year value '%s': Numerical result out of range\n", argv[2]); return 1;}
         else if (i == 0) {fprintf(stderr, "hf-cal: illegal year value: use positive integers\n"); return 1;}
         date.year = i;
     }
